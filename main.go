@@ -6,31 +6,6 @@ import (
 	"reflect"
 )
 
-func res_value(value interface{}, space string) {
-	val := reflect.ValueOf(value)
-	typ := reflect.TypeOf(value)
-
-	switch val.Kind() {
-
-	case reflect.Map:
-		fmt.Println(space, "Type:", typ, ", Value: MAP")
-		for _, key := range val.MapKeys() {
-			fmt.Println(space+"Key:", key.Interface())
-			res_value(val.MapIndex(key).Interface(), space+"  ")
-		}
-
-	case reflect.Slice:
-		fmt.Println(space, "Type:", typ, ",Value:SLICE")
-		for ind := 0; ind < val.Len(); ind++ {
-			fmt.Println(space+"Index:", ind)
-			res_value(val.Index(ind).Interface(), space+" ")
-		}
-
-	default:
-		fmt.Println(space, "Type:", typ, ",Value:", value)
-	}
-}
-
 func main() {
 
 	input := `{
@@ -69,5 +44,31 @@ func main() {
 		panic(err)
 	}
 
-	res_value(data, "")
+	res_value(data)
 }
+
+func res_value(value interface{}) {
+	val := reflect.ValueOf(value)
+	typ := reflect.TypeOf(value)
+
+	switch val.Kind() {
+
+	case reflect.Map:
+		fmt.Println("Type:", typ, ", Value: MAP")
+		for _, key := range val.MapKeys() {
+			fmt.Println("Key:", key.Interface())
+			res_value(val.MapIndex(key).Interface())
+		}
+
+	case reflect.Slice:
+		fmt.Println("Type:", typ, ",Value:SLICE")
+		for ind := 0; ind < val.Len(); ind++ {
+			fmt.Println("Index:", ind)
+			res_value(val.Index(ind).Interface())
+		}
+
+	default:
+		fmt.Println("Type:", typ, ",Value:", value)
+	}
+}
+
